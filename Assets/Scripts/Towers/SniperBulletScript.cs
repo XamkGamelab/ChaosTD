@@ -18,14 +18,15 @@ public class SniperBulletScript : ProjectileClassScript
         if (spawner.GetFirstEnemy() != null)
         {
             TestEnemy target = spawner.GetFirstEnemy(); // Get the transform of the first enemy in list
-            target.DoDamage(damage);
             if (spawnable != null)
             {
-                //Instantiate(spawnable, );
+                GameObject spawned = Instantiate(spawnable, target.transform.position, target.transform.rotation);
+                Rigidbody rb = spawned.GetComponent<Rigidbody>();
+                rb.AddTorque(Vector3.up * 10, ForceMode.Impulse); // makes the blade spin
             }
             else
             {
-
+                target.DoDamage(damage);
             }
 
         }

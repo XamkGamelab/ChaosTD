@@ -44,3 +44,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62caa39209a3cf148aa20131098466ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  damage: 0
+  lifetime: 0
+  force: 0
+  rb: {fileID: 0}
+  hitParticleSystem: {fileID: 0}
+  spawner: {fileID: 0}
+  spawnable: {fileID: 2361987003638382417, guid: 48fb931f6356c264880532619f31d1b6, type: 3}
