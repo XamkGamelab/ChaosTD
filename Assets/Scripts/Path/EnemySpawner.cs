@@ -17,7 +17,6 @@ public class EnemySpawner : MonoBehaviour
     int round = 1;
     public int points = 0;
     public GameObject[] enemies;
-
     public float roundTime = 0f;
     int amountOfSpawnables;
     int chosenSpawnable;
