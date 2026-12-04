@@ -120,7 +120,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 7257583512085522682}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2361775609837200304}
+        m_TargetAssemblyTypeName: PauseMenu, Assembly-CSharp
+        m_MethodName: ReloadLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1790453869081481083
 GameObject:
   m_ObjectHideFlags: 0
@@ -513,6 +525,7 @@ GameObject:
   - component: {fileID: 739481114727619292}
   - component: {fileID: 5715501730736383362}
   - component: {fileID: 6209686540683667681}
+  - component: {fileID: 6912179172694958094}
   m_Layer: 0
   m_Name: PathSystem
   m_TagString: Untagged
@@ -787,6 +800,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 65cf85ebde02d27498425437b3e7ed3a, type: 2}
   enableSpawnOnInterval: 0
   spawnInterval: 1
+  points: 0
+  enemies: []
+  roundTime: 0
+  directorRunning: 0
 --- !u!114 &9082355211749185955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -876,6 +893,28 @@ MonoBehaviour:
   m_splineSampler: {fileID: 9082355211749185955}
   m_meshFilter: {fileID: 739481114727619292}
   debugPointSize: 0.43
+--- !u!64 &6912179172694958094
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4636771679067393827}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 0}
 --- !u!1 &4816828989191181210
 GameObject:
   m_ObjectHideFlags: 0
@@ -996,7 +1035,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 9076206129014750498}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2361775609837200304}
+        m_TargetAssemblyTypeName: PauseMenu, Assembly-CSharp
+        m_MethodName: OnMainMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &5303178007546387300
 GameObject:
   m_ObjectHideFlags: 0
@@ -1373,6 +1424,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ae98069475e2714fb9a0e65a9429e34, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  pauseMenu: {fileID: 2361775609837200304}
 --- !u!114 &6343870320748867591
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1386,7 +1438,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
   scoreText: {fileID: 8513464217763283226}
+  startingScore: 200
   score: 0
+  gameStateSystem: {fileID: 1787352255745325269}
 --- !u!1 &6699424654203077001
 GameObject:
   m_ObjectHideFlags: 0
@@ -1399,6 +1453,7 @@ GameObject:
   - component: {fileID: 7740113911975617781}
   - component: {fileID: 6607269572532762683}
   - component: {fileID: 7357040979407933424}
+  - component: {fileID: 2361775609837200304}
   m_Layer: 5
   m_Name: Pause Menu
   m_TagString: Untagged
@@ -1489,3 +1544,15 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &2361775609837200304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6699424654203077001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46fefdaa14a05c04795d62d5120893d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseMenu

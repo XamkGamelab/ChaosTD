@@ -53,7 +53,7 @@ public class SplineRoadBuilder : MonoBehaviour
 
     private void Update()
     {
-        Rebuild();
+
     }
     
     private void Rebuild()
