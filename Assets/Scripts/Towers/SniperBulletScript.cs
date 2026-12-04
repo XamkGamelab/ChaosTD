@@ -7,6 +7,8 @@ public class SniperBulletScript : ProjectileClassScript
 
     public EnemyMovementManager spawner;
 
+    public GameObject spawnable;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -17,6 +19,14 @@ public class SniperBulletScript : ProjectileClassScript
         {
             TestEnemy target = spawner.GetFirstEnemy(); // Get the transform of the first enemy in list
             target.DoDamage(damage);
+            if (spawnable != null)
+            {
+                //Instantiate(spawnable, );
+            }
+            else
+            {
+
+            }
 
         }
         else
