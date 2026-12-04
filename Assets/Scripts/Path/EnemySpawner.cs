@@ -17,7 +17,6 @@ public class EnemySpawner : MonoBehaviour
     int round = 1;
     public int points = 0;
     public GameObject[] enemies;
-
     public float roundTime = 0f;
     int amountOfSpawnables;
     int chosenSpawnable;
@@ -40,7 +39,7 @@ public class EnemySpawner : MonoBehaviour
         if(roundTime <= 0f && directorRunning == false)
         {
             points = round * 100;
-            roundTime = 30f;
+            roundTime = 20f;
             round += 1;
             directorRunning = true;
             StartCoroutine(SpawnDirector());
@@ -112,6 +111,7 @@ public class EnemySpawner : MonoBehaviour
             enemy.Initialize(data, movementManager);
             movementManager.AddEnemy(enemy);
             points -= data.cost;
+            spawnInterval = data.size;
         }
         else
         {
