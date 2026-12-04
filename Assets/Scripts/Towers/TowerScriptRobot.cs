@@ -1,3 +1,4 @@
+using System.Net;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -8,6 +9,8 @@ public class TowerScriptRobot : MonoBehaviour
 
     public Transform target;
 
+    private bool isActive_ = false;
+
     //Reference to script
     public EnemyMovementManager spawner;
 
@@ -16,6 +19,11 @@ public class TowerScriptRobot : MonoBehaviour
         GameObject instance = Instantiate(bulletPrefab, position, Quaternion.identity);
         instance.GetComponent<ProjectileClassScript>().Setup(direction);
         
+    }
+
+    public void activate()
+    {
+        isActive_ = true;
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -26,6 +34,8 @@ public class TowerScriptRobot : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!isActive_)
+            return;
         target = null;
         if (spawner.GetFirstEnemy() != null)
         {

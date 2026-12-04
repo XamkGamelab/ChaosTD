@@ -7,6 +7,15 @@
             "id": "90e7f4cf-3dc4-4612-99c3-57ff4dd870b5",
             "actions": [
                 {
+                    "name": "PlaceTower",
+                    "type": "Button",
+                    "id": "3a3ca6e4-2831-4dd9-9194-1d00b277f97c",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "SelectTower1",
                     "type": "Button",
                     "id": "343aa387-2ac0-402a-958a-a8398805e947",
@@ -19,15 +28,6 @@
                     "name": "SelectTower2",
                     "type": "Button",
                     "id": "7e5e74c5-5b74-4c86-aa7c-e9a97b4575df",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "PlaceTower",
-                    "type": "Button",
-                    "id": "3a3ca6e4-2831-4dd9-9194-1d00b277f97c",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",

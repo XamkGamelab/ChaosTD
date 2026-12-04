@@ -3,11 +3,13 @@ using UnityEngine.InputSystem;
 
 public class TowerPlacementSystem : MonoBehaviour
 {
-    public GameObject[] towers;
+    public TowerScriptRobot[] towers;
     public int selectedTower = -1;
     private Vector3 worldPosition;
-    GameObject previewObject = null;
+    private TowerScriptRobot previewObject = null;
     float towerYOffset;
+
+    public TowerScriptRobot[] ActiveTowers;
 
 
     private bool TryGetPlacementPosition(out Vector3 position)
@@ -23,6 +25,7 @@ public class TowerPlacementSystem : MonoBehaviour
             position = hit.point;
             return true;
         }
+        CheckOverlap();
 
         return false;
     }
@@ -41,6 +44,14 @@ public class TowerPlacementSystem : MonoBehaviour
             previewObject.transform.position = position + new Vector3(0, towerYOffset, 0);
     }
 
+    void CheckOverlap()
+    {
+        if (previewObject == null)
+            return;
+
+        
+    }
+
     float GetOffset()
     {
         Mesh mesh = previewObject.GetComponent<MeshFilter>().mesh;
@@ -49,6 +60,7 @@ public class TowerPlacementSystem : MonoBehaviour
     }
     public void PlaceTower()
     {
+        Debug.Log("Placed tower");
         if (selectedTower < 0 || selectedTower >= towers.Length)
         {
             Debug.Log("No tower selected");
@@ -58,11 +70,15 @@ public class TowerPlacementSystem : MonoBehaviour
         if (TryGetPlacementPosition(out Vector3 position))
         {
             Debug.Log(position);
-            Instantiate(towers[selectedTower], position +
-                new Vector3(0, towerYOffset, 0), towers[selectedTower].transform.rotation);
+            TowerScriptRobot temp;
+
+            temp = Instantiate(towers[selectedTower], position +
+               new Vector3(0, towerYOffset, 0), towers[selectedTower].transform.rotation);
+            temp.activate();
             selectedTower = -1;
-            Debug.Log("Tower placed");
-            Destroy(previewObject);
+
+
+            Destroy(previewObject.gameObject);
         }
         else
         {
