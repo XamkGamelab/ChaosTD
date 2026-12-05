@@ -15,7 +15,7 @@ MonoBehaviour:
   range: 2
   damage: 5
   fireRate: 1
-  cost: 250
+  cost: 200
   size: 2
   towerName: KnightWizard
   description: Swings a fiery sword!

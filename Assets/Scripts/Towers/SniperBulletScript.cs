@@ -33,6 +33,11 @@ public class SniperBulletScript : ProjectileClassScript
                 spawned = Instantiate(spawnable, target.transform.position, Quaternion.Euler(0, Random.Range(1, 360), 0));
                 spawned = Instantiate(spawnable, target.transform.position, Quaternion.Euler(0, Random.Range(1, 360), 0));
             }
+            else if (spawnable != null && spawnable.name == "Fireball")
+            {
+                GameObject spawned;
+                spawned = Instantiate(spawnable, target.transform.position, target.transform.rotation);
+            }
             else
             {
                 target.DoDamage(damage);
