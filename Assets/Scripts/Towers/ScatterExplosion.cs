@@ -6,12 +6,12 @@ public class ScatterExplosion : MonoBehaviour
     public GameObject shrapnel;
     public float lifetime = 5.0f;
 
-    int kulma;
+    int angle;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        kulma = Random.Range(0, 360);
-        shoot(shrapnel, transform.position, Quaternion.Euler(0, kulma, 0) * Vector3.forward);
+        angle = Random.Range(0, 360);
+        shoot(shrapnel, transform.position, Quaternion.Euler(0, angle, 0) * Vector3.forward);
 
     }
 
