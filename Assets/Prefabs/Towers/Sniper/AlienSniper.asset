@@ -17,6 +17,6 @@ MonoBehaviour:
   fireRate: 0.75
   cost: 125
   size: 3
-  towerName: Alien Sniper
+  towerName: Sniper
   description: Sniper from space!
   bullet: {fileID: 2943960853315539517, guid: 3d87190ffee131846b7ab463d7d263aa, type: 3}
