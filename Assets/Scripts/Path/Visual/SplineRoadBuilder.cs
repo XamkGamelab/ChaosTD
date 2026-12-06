@@ -18,11 +18,14 @@ public class SplineRoadBuilder : MonoBehaviour
 
     [SerializeField]
     private MeshFilter m_meshFilter;
+
     [SerializeField]
     private float debugPointSize = 1.0f;
 
     private Mesh m_mesh;
 
+    [SerializeField]
+    private MeshCollider m_meshCollider;
 
     private void Awake()
     {
@@ -128,7 +131,25 @@ public class SplineRoadBuilder : MonoBehaviour
         m_mesh.SetTriangles(tris, 0);
 
         m_mesh.RecalculateNormals();
+
+        m_mesh.SetVertices(verts);
+        m_mesh.SetTriangles(tris, 0);
+        m_mesh.RecalculateNormals();
+        m_mesh.RecalculateBounds();
         m_meshFilter.sharedMesh = m_mesh;
+
+        UpdateCollider();
+    }
+
+    private void UpdateCollider()
+    {
+        if (m_meshCollider == null)
+            m_meshCollider = GetComponent<MeshCollider>();
+
+        if (m_meshCollider == null) return;
+
+        m_meshCollider.sharedMesh = null;
+        m_meshCollider.sharedMesh = m_mesh;
     }
 
 #if UNITY_EDITOR
