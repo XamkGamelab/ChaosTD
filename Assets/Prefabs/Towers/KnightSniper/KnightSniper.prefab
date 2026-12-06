@@ -127,6 +127,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9d32664c5c49374d86609579a3030eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerScriptRobot
-  data: {fileID: 11400000, guid: 707bcb58df7d8f24e82d62b7a371a543, type: 2}
+  data: {fileID: 11400000, guid: 0e3fd2fa6c899cb46a9a43538a5aa2d4, type: 2}
   target: {fileID: 0}
   spawner: {fileID: 0}

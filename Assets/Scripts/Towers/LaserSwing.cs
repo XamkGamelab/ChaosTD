@@ -13,7 +13,6 @@ public class LaserSwing : ProjectileClassScript
         transform.rotation = Quaternion.FromToRotation(Vector3.forward, direction);
         transform.position += transform.forward * offset;
         AreaDamage(transform.position, transform.localScale, transform.rotation);
-
         rb.AddForce(direction * force, ForceMode.Impulse);
     }
     void Start()
