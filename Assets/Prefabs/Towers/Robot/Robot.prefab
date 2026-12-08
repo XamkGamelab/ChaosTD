@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6889000254619802317}
   - component: {fileID: 4080456601951060987}
   - component: {fileID: 182691190251440133}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -121,7 +121,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6931118175168278830}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: GameObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -157,7 +157,7 @@ GameObject:
   - component: {fileID: 6536197075504365334}
   - component: {fileID: -614332540980351282}
   - component: {fileID: -3633795699371978129}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: Robot
   m_TagString: Untagged
   m_Icon: {fileID: 0}

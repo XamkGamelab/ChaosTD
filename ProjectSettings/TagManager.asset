@@ -15,9 +15,9 @@ TagManager:
   - UI
   - IgnoreMouse
   - Obstacle
-  - 
-  - 
-  - 
+  - Ground
+  - Towers
+  - Indicator
   - 
   - 
   - 

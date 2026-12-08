@@ -63,10 +63,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerPlacementSystem
   towers:
-  - {fileID: 6318353267761935085, guid: c7b98d1ed72c54547a65b4601dc694f1, type: 3}
-  - {fileID: 7618304026994918521, guid: c8c95263a2a4d9e4a98e26f23e8a6dd2, type: 3}
-  - {fileID: 2554441844223720375, guid: 36ed145859fd69948b0fa5e8217d06ae, type: 3}
-  - {fileID: 2400707880684026280, guid: 6992c83981f3e7942af47e89367840be, type: 3}
+  - {fileID: 6536197075504365334, guid: c7b98d1ed72c54547a65b4601dc694f1, type: 3}
+  - {fileID: 4088242539202854824, guid: 36ed145859fd69948b0fa5e8217d06ae, type: 3}
+  - {fileID: 7549101967385318534, guid: c8c95263a2a4d9e4a98e26f23e8a6dd2, type: 3}
+  - {fileID: 4201239760556161706, guid: 6992c83981f3e7942af47e89367840be, type: 3}
+  fusions:
+  - {fileID: 4088242539202854824, guid: dbb8d4772b0102541bf8ed7c201a8af4, type: 3}
+  - {fileID: 7549101967385318534, guid: fd24c2173c9fd9c47baebac96e9a2bc0, type: 3}
+  - {fileID: 7549101967385318534, guid: ad81c72a2216057409b60ad6b78a2434, type: 3}
+  - {fileID: 4088242539202854824, guid: d4c4fd7cf1533054689802d3c4ca900a, type: 3}
+  - {fileID: 6536197075504365334, guid: 957078ccda0a0dc429681ccd240f5965, type: 3}
+  - {fileID: 7549101967385318534, guid: 5a5300bf3591d2c4eba7ce82393c26e6, type: 3}
   selectedTower: -1
 --- !u!114 &962481224257837212
 MonoBehaviour:

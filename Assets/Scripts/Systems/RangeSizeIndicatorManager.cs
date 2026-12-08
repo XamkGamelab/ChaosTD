@@ -1,0 +1,33 @@
+using UnityEngine;
+
+public class RangeSizeIndicatorManager : MonoBehaviour
+{
+    [SerializeField] private GameObject rangeInd;
+    [SerializeField] private GameObject sizeInd;
+
+    private TowerScriptRobot towerScriptRobot_;
+
+
+    public void Toggle(bool value)
+    {
+
+
+    }
+
+    void UpdateValues()
+    {
+        if (towerScriptRobot_ == null)
+            return;
+
+        rangeInd.transform.localScale = Vector3.one * towerScriptRobot_.data.size;
+    }
+    
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        towerScriptRobot_ = GetComponentInParent<TowerScriptRobot>();
+        UpdateValues();
+    }
+
+    // Update is called once per frame
+}

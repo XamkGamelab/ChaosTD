@@ -12,10 +12,12 @@ public class TowerPlacementSystem : MonoBehaviour
     private bool canFuse;
     float fuseRadius = 0.5f;
     public int selectedTower = -1;
+    private int previewIndex = -1;
     private Vector3 worldPosition;
     private TowerScriptRobot previewObject = null;
     float towerYOffset;
     GameObject overlapObject;
+
 
 
     private bool TryGetPlacementPosition(out Vector3 position)
@@ -24,7 +26,7 @@ public class TowerPlacementSystem : MonoBehaviour
         canFuse = false;
         overlapTower = null;
 
-        int layerMask = ~LayerMask.GetMask("IgnoreMouse");
+        int layerMask = LayerMask.GetMask("Ground");
         Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
 
         if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, layerMask))
@@ -42,6 +44,9 @@ public class TowerPlacementSystem : MonoBehaviour
     
     bool CheckObstacles(Vector3 pos)
     {
+        if (previewObject == null)
+            return false;
+
         int layerMask = ~LayerMask.GetMask("Obstacle");
         if (Physics.CheckSphere(pos, previewObject.data.size, layerMask))
         {
@@ -52,10 +57,16 @@ public class TowerPlacementSystem : MonoBehaviour
     }
     void DrawPreview(Vector3 position)
     {
+        if (selectedTower >= 0 && previewObject != null && previewIndex != selectedTower)
+        {
+            Destroy(previewObject.gameObject);
+            previewObject = null;
+        }
         if (previewObject == null)
         {
             previewObject = Instantiate(towers[selectedTower], position + 
                 new Vector3(0,towerYOffset,0), towers[selectedTower].transform.rotation);
+            previewIndex = selectedTower;
             towerYOffset = GetOffset(); 
             
         }

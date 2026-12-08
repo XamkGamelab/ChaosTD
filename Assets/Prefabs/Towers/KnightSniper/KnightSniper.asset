@@ -17,6 +17,6 @@ MonoBehaviour:
   fireRate: 1
   cost: 200
   size: 2
-  towerName: Knight Sniper
+  towerName: KnightSniper
   description: Shoots spinning blade bombs!
   bullet: {fileID: 2943960853315539517, guid: a011539377294e64cb148cd040ec5376, type: 3}
