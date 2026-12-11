@@ -1,3 +1,4 @@
+using System.Net;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -8,24 +9,68 @@ public class TowerScriptRobot : MonoBehaviour
 
     public Transform target;
 
+    private bool isActive_ = false;
+
+    private GameObject collidingObject;
+
     //Reference to script
     public EnemyMovementManager spawner;
 
+    public void activate()  // Activate only after tower is placed
+    {
+        isActive_ = true;
+    }
+
     public void shoot(GameObject bulletPrefab, Vector3 position, Vector3 direction)
     {
+        if (bulletPrefab == null) {
+            Debug.LogError("Error: " + gameObject.name + " does not have a bullet prefab assigned");
+            return;
+        }
+
         GameObject instance = Instantiate(bulletPrefab, position, Quaternion.identity);
         instance.GetComponent<ProjectileClassScript>().Setup(direction);
-        
     }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         spawner = FindFirstObjectByType<EnemyMovementManager>(FindObjectsInactive.Include);
     }
 
+    /*private void OnTriggerEnter(Collider collision) // Finds the colliding gameObject, used for fusions and collison checks
+    {
+        if (isActive_)
+            return;
+
+        if (collision.tag == "Placeable")
+        {
+            collidingObject = null;
+            return;
+        }
+
+        if (collidingObject == collision.gameObject)
+            return;
+
+        collidingObject = collision.gameObject;
+        Debug.Log("Colliding Object: " + collidingObject.name);
+    }
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject == collidingObject)
+        {
+            collidingObject = null;
+        }
+    }*/
+
+    public GameObject GetCollidingObject()  { return collidingObject; } // For placement system
+
     // Update is called once per frame
     void Update()
     {
+        if (!isActive_)
+            return;
+
         target = null;
         if (spawner.GetFirstEnemy() != null)
         {

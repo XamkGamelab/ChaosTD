@@ -1,44 +1,121 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class TowerPlacementSystem : MonoBehaviour
 {
-    public GameObject[] towers;
+    public TowerScriptRobot[] towers;
+    public TowerScriptRobot[] fusions;
+    private List<TowerScriptRobot> activeTowers = new List<TowerScriptRobot>();
+    private TowerScriptRobot overlapTower;
+    private bool canFuse;
+    float fuseRadius = 0.5f;
     public int selectedTower = -1;
+    private int previewIndex = -1;
     private Vector3 worldPosition;
-    GameObject previewObject = null;
+    private TowerScriptRobot previewObject = null;
     float towerYOffset;
+    GameObject overlapObject;
 
 
+    // 67 67 67 67 67 
     private bool TryGetPlacementPosition(out Vector3 position)
     {
         position = default;
+        canFuse = false;
+        overlapTower = null;
 
-        int layerMask = ~LayerMask.GetMask("IgnoreMouse");
+        int layerMask = LayerMask.GetMask("Ground");
         Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
 
-        if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, layerMask)
-            && hit.collider.CompareTag("Placeable"))
+        if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, layerMask))
         {
             position = hit.point;
-            return true;
+            overlapTower = FindNearbyTower(hit.point);
+            canFuse = overlapTower != null;
+
+            if (hit.collider.CompareTag("Placeable") || !CheckObstacles(position))
+                return true;
         }
 
         return false;
     }
-
-    void DrawPreview(Vector3 position)
+    
+    bool CheckObstacles(Vector3 pos)
     {
         if (previewObject == null)
+            return false;
+
+        int layerMask = ~LayerMask.GetMask("Obstacle");
+        if (Physics.CheckSphere(pos, previewObject.data.size, layerMask))
         {
- 
+            Debug.Log("Would overlap obstacle");
+            return true;
+        }
+        return false;
+    }
+    void DrawPreview(Vector3 position)
+    {
+        if (selectedTower >= 0 && previewObject != null && previewIndex != selectedTower)
+        {
+            Destroy(previewObject.gameObject);
+            previewObject = null;
+        }
+        if (previewObject == null)
+        {
             previewObject = Instantiate(towers[selectedTower], position + 
                 new Vector3(0,towerYOffset,0), towers[selectedTower].transform.rotation);
+            previewIndex = selectedTower;
             towerYOffset = GetOffset(); 
             
         }
         else
             previewObject.transform.position = position + new Vector3(0, towerYOffset, 0);
+    }
+
+
+    // Finds closest active tower
+    private TowerScriptRobot FindNearbyTower(Vector3 pos)
+    {
+        TowerScriptRobot closest = null;
+        float best = fuseRadius;
+
+        foreach (var t in activeTowers)
+        {
+            if (t == null) continue;
+
+            Vector3 a = t.transform.position;
+            a.y = 0;        // Ignore height
+
+            Vector3 b = pos;
+            b.y = 0;        // Ignore height
+
+            float dist = Vector3.Distance(a, b);
+            if (dist < best)
+            {
+                best = dist;
+                closest = t;
+            }
+        }
+        return closest;
+    }
+
+
+    private TowerScriptRobot FindFusion()
+    {
+        if (overlapTower == null) 
+            return null;
+
+        string name1 = overlapTower.data.towerName;
+        string name2 = previewObject.data.towerName;
+
+        foreach (var f in fusions)
+        {
+            string fuseName = f.data.towerName;
+            if (fuseName == name1 + name2 || fuseName == name2 + name1)
+                return f;
+        }
+        return null;
     }
 
     float GetOffset()
@@ -47,34 +124,63 @@ public class TowerPlacementSystem : MonoBehaviour
         Bounds bounds = mesh.bounds;
         return bounds.size.y / 2;
     }
+
     public void PlaceTower()
     {
+        Debug.Log("Placed tower");
         if (selectedTower < 0 || selectedTower >= towers.Length)
         {
             Debug.Log("No tower selected");
             return;
         }
 
+
         if (TryGetPlacementPosition(out Vector3 position))
         {
-            Debug.Log(position);
-            Instantiate(towers[selectedTower], position +
-                new Vector3(0, towerYOffset, 0), towers[selectedTower].transform.rotation);
+            TowerScriptRobot temp;
+
+            if (canFuse)
+            {
+                TowerScriptRobot fusion = FindFusion();
+                if (fusion == null)
+                {
+                    Debug.Log("No fusion found");
+                    return; 
+                }
+
+                Vector3 spawnPos = overlapTower.transform.position;
+                activeTowers.Remove(overlapTower);
+                Destroy(overlapTower.gameObject);
+
+                temp = Instantiate(fusion, spawnPos, fusion.transform.rotation);
+            }
+            else
+            {
+                temp = Instantiate(towers[selectedTower], 
+                    position + new Vector3(0, towerYOffset, 0),
+                     towers[selectedTower].transform.rotation);
+            }
+
+            temp.activate();
+            activeTowers.Add(temp);
+
             selectedTower = -1;
-            Debug.Log("Tower placed");
-            Destroy(previewObject);
+            Destroy(previewObject.gameObject);
+            previewObject = null;
         }
         else
         {
             Debug.Log("Can't place tower");
         }
     }
+
     // Update is called once per frame
     void Update()
     {
         if (selectedTower >= 0)
         {
             TryGetPlacementPosition(out Vector3 position);
+
             DrawPreview(position);
         }
     }

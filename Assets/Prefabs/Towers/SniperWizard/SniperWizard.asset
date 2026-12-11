@@ -17,6 +17,6 @@ MonoBehaviour:
   fireRate: 0.75
   cost: 200
   size: 3
-  towerName: Sniper Wizard
+  towerName: SniperWizard
   description: Bullets explode!
   bullet: {fileID: 2943960853315539517, guid: 0b2d483d0b4d1f849bbaccfd3c3545a2, type: 3}

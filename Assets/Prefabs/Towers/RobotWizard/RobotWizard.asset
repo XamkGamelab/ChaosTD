@@ -17,6 +17,6 @@ MonoBehaviour:
   fireRate: 1
   cost: 200
   size: 1
-  towerName: Robot Wizard
+  towerName: RobotWizard
   description: Lasers now explode into fireballs!
   bullet: {fileID: 6338013175882319958, guid: e78e9efd727331b41862f994a07399a3, type: 3}
