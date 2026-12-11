@@ -18,6 +18,7 @@ public class TowerScriptRobot : MonoBehaviour
     public void activate()  // Activate only after tower is placed
     {
         isActive_ = true;
+
     }
 
     public void shoot(GameObject bulletPrefab, Vector3 position, Vector3 direction)
@@ -35,6 +36,7 @@ public class TowerScriptRobot : MonoBehaviour
     void Start()
     {
         spawner = FindFirstObjectByType<EnemyMovementManager>(FindObjectsInactive.Include);
+
     }
 
     /*private void OnTriggerEnter(Collider collision) // Finds the colliding gameObject, used for fusions and collison checks

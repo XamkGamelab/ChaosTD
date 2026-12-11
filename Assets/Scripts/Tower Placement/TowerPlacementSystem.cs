@@ -17,6 +17,8 @@ public class TowerPlacementSystem : MonoBehaviour
     float towerYOffset;
     GameObject overlapObject;
 
+    public ScoreManager scoreManager;
+
 
     // 67 67 67 67 67 
     private bool TryGetPlacementPosition(out Vector3 position)
@@ -166,6 +168,7 @@ public class TowerPlacementSystem : MonoBehaviour
 
             selectedTower = -1;
             Destroy(previewObject.gameObject);
+            scoreManager.RemoveScore(temp.data.cost);
             previewObject = null;
         }
         else

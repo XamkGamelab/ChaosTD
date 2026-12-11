@@ -15,7 +15,7 @@ MonoBehaviour:
   range: 5
   damage: 1
   fireRate: 1
-  cost: 200
+  cost: 2500
   size: 1
   towerName: RobotWizard
   description: Lasers now explode into fireballs!
