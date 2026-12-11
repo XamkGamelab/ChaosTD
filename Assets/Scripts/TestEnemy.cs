@@ -8,7 +8,7 @@ public class TestEnemy : MonoBehaviour
     public float armor;
     public int score;
     public float meshYOffset;
-
+    public int round;
     public int cost;
 
     public EnemyMovementManager movementManager;
@@ -23,6 +23,8 @@ public class TestEnemy : MonoBehaviour
         gameObject.name = data.enemyName;
         score = data.score;
         meshYOffset = GetOffset();
+        currentSpeed = currentSpeed + (round * 0.5f);
+        
 
         movementManager = mvmntMngr;  // For destruction
 

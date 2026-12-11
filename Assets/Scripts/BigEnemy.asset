@@ -21,3 +21,4 @@ MonoBehaviour:
   score: 200
   prefab: {fileID: 8312347888803911703, guid: 82659e245d0f13948ac5448b2379e3de, type: 3}
   cost: 20
+  minRound: 2

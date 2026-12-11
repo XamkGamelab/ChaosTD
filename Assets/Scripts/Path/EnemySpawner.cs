@@ -14,7 +14,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] float spawnInterval = 1f;
     float spawnTimer = 0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    int round = 1;
+    public int round = 1;
     public int points = 0;
     public GameObject[] enemies;
     public float roundTime = 0f;
@@ -105,9 +105,10 @@ public class EnemySpawner : MonoBehaviour
             return;
         }
 
-        if (points >= data.cost) {
+        if (points >= data.cost && round > data.minRound) {
             Debug.Log("Enemy should spawn now");
             TestEnemy enemy = Instantiate(data.prefab);
+            enemy.round = round;
             enemy.Initialize(data, movementManager);
             movementManager.AddEnemy(enemy);
             points -= data.cost;
@@ -115,7 +116,8 @@ public class EnemySpawner : MonoBehaviour
         }
         else
         {
-            
+            reroll();
+            SpawnEnemy(chosenSpawnable);
         }
     }
 }

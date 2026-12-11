@@ -6,7 +6,6 @@ public class TowerScriptRobot : MonoBehaviour
 {
     public Tower data;
     private float cooldown = 0;
-
     public Transform target;
 
     private bool isActive_ = false;
