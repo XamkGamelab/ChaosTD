@@ -5,7 +5,6 @@ using UnityEngine.InputSystem;
 public class TowerPlacementSystem : MonoBehaviour
 {
     public TowerScriptRobot[] towers;
-
     public TowerScriptRobot[] fusions;
     private List<TowerScriptRobot> activeTowers = new List<TowerScriptRobot>();
     private TowerScriptRobot overlapTower;
@@ -19,7 +18,7 @@ public class TowerPlacementSystem : MonoBehaviour
     GameObject overlapObject;
 
 
-
+    // 67 67 67 67 67 
     private bool TryGetPlacementPosition(out Vector3 position)
     {
         position = default;
