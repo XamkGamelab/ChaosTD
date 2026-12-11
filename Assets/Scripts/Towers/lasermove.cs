@@ -1,9 +1,14 @@
 //using UnityEditor.Experimental.GraphView;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class lasermove : ProjectileClassScript
 {
     Vector3 dir;
+
+    public GameObject spawnable;
+
+    bool isQuitting;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void Start()
@@ -21,6 +26,7 @@ public class lasermove : ProjectileClassScript
         transform.rotation = Quaternion.FromToRotation(Vector3.up, direction);
 
         rb.AddForce(direction * force, ForceMode.Impulse);
+
     }
     // Update is called once per frame
     private void Update()
@@ -46,5 +52,22 @@ public class lasermove : ProjectileClassScript
         //if (hitEffect != null)
             subEffects[0].Play();
             subEffects[1].Play();
+    }
+
+    public void OnDestroy()
+    {
+
+        if (spawnable != null && spawnable.name == "Fireball")
+        {
+            if (isQuitting == false)
+            {   //Tutki vähän sitä että tekeekö se oikeasti AOE damagea vaiko ei?
+                Instantiate(spawnable, transform.position, transform.rotation = Quaternion.identity);
+            }
+        }
+        else
+        {
+
+        }
+        Destroy(gameObject);
     }
 }
