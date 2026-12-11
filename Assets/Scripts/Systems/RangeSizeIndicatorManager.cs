@@ -7,11 +7,10 @@ public class RangeSizeIndicatorManager : MonoBehaviour
 
     private TowerScriptRobot towerScriptRobot_;
 
-
     public void Toggle(bool value)
     {
-
-
+        UpdateValues();
+        gameObject.SetActive(value);
     }
 
     void UpdateValues()
@@ -20,6 +19,7 @@ public class RangeSizeIndicatorManager : MonoBehaviour
             return;
 
         rangeInd.transform.localScale = Vector3.one * towerScriptRobot_.data.size;
+        sizeInd.transform.localScale = Vector3.one * towerScriptRobot_.data.range;
     }
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -27,6 +27,7 @@ public class RangeSizeIndicatorManager : MonoBehaviour
     {
         towerScriptRobot_ = GetComponentInParent<TowerScriptRobot>();
         UpdateValues();
+        Toggle(true);
     }
 
     // Update is called once per frame

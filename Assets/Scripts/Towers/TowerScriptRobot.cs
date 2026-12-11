@@ -16,6 +16,8 @@ public class TowerScriptRobot : MonoBehaviour
     //Reference to script
     public EnemyMovementManager spawner;
 
+    [SerializeField] RangeSizeIndicatorManager rangeSizeInd;
+
     public void activate()  // Activate only after tower is placed
     {
         isActive_ = true;
@@ -38,30 +40,13 @@ public class TowerScriptRobot : MonoBehaviour
         spawner = FindFirstObjectByType<EnemyMovementManager>(FindObjectsInactive.Include);
     }
 
-    /*private void OnTriggerEnter(Collider collision) // Finds the colliding gameObject, used for fusions and collison checks
+    public void selectTower(bool select)
     {
-        if (isActive_)
-            return;
+        if (gameObject.GetComponent<RangeSizeIndicatorManager>() == false)
+            rangeSizeInd = Instantiate(rangeSizeInd, gameObject.transform);
 
-        if (collision.tag == "Placeable")
-        {
-            collidingObject = null;
-            return;
-        }
-
-        if (collidingObject == collision.gameObject)
-            return;
-
-        collidingObject = collision.gameObject;
-        Debug.Log("Colliding Object: " + collidingObject.name);
+        rangeSizeInd.Toggle(select);
     }
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.gameObject == collidingObject)
-        {
-            collidingObject = null;
-        }
-    }*/
 
     public GameObject GetCollidingObject()  { return collidingObject; } // For placement system
 
