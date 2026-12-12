@@ -23,7 +23,7 @@ public class TestEnemy : MonoBehaviour
         gameObject.name = data.enemyName;
         score = data.score;
         meshYOffset = GetOffset();
-        currentSpeed = currentSpeed + (round * 0.5f);
+        currentSpeed = currentSpeed + (round * 0.5f * currentSpeed);
         
 
         movementManager = mvmntMngr;  // For destruction

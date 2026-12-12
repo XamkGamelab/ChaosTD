@@ -38,11 +38,19 @@ public class EnemySpawner : MonoBehaviour
 
         if(roundTime <= 0f && directorRunning == false)
         {
-            points = round * 100;
+            points = round * 100 + 100;
             roundTime = 20f;
             round += 1;
-            directorRunning = true;
-            StartCoroutine(SpawnDirector());
+            if (round == 10)
+            {
+                SpawnEnemy(3); //Spawns boss always on round ten
+            }
+            else
+            {
+                directorRunning = true;
+                StartCoroutine(SpawnDirector());
+            }
+
         }
     }
 
