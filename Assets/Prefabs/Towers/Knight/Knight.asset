@@ -15,7 +15,7 @@ MonoBehaviour:
   range: 1
   damage: 3
   fireRate: 1
-  cost: 100
+  cost: 1000
   size: 10
   towerName: Knight
   description: Uses his mighty sword to swing at foes!

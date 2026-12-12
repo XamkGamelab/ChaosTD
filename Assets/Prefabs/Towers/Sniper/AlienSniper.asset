@@ -15,7 +15,7 @@ MonoBehaviour:
   range: 1000
   damage: 5
   fireRate: 0.75
-  cost: 100
+  cost: 1000
   size: 3
   towerName: Sniper
   description: Sniper from space!

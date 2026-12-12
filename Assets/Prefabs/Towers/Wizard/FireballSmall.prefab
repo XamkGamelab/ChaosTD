@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 5.36788, y: 0.64, z: -2.30216}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -154,8 +154,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fireballmove
   damage: 0
-  ps: {fileID: 868841694287162460, guid: 8d68a6ab832b42b438a44f5a254cc34c, type: 3}
+  lifetime: 0
   force: 0
   rb: {fileID: 0}
-  lifetime: 0
+  hitParticleSystem: {fileID: 0}
   explosion: {fileID: 2361987003638382417, guid: 14197d89d7bd72e488506cf7b1d27627, type: 3}

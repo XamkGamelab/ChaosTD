@@ -15,7 +15,7 @@ MonoBehaviour:
   range: 5
   damage: 1
   fireRate: 2
-  cost: 100
+  cost: 1000
   size: 10
   towerName: Robot
   description: A robot from the future. Shoots lasers.

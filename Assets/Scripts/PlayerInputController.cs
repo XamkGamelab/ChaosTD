@@ -3,6 +3,8 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
+using System.Collections.Generic;
 
 namespace ChaosTD
 {
@@ -11,6 +13,10 @@ namespace ChaosTD
 
         [SerializeField] private TowerPlacementSystem placementSystem;
         [SerializeField] private GameStateSystem gameStateSystem;
+
+        [SerializeField] private Material outlineMaterial;
+        private MeshRenderer[] _selectedRenderers; //For outlines
+
         private InputAction _select1Action;
         private InputAction _select2Action;
         private InputAction _select3Action;
@@ -20,6 +26,7 @@ namespace ChaosTD
 
         private InputAction _pauseAction;
 
+        private bool _placeClicked;
 
         private void Awake()
         {
@@ -43,6 +50,18 @@ namespace ChaosTD
 
             _pauseAction.performed += OnPausePerformed;
             
+        }
+        private void Update()
+        {
+            if (!_placeClicked) return;
+            _placeClicked = false;
+
+            if (EventSystem.current.IsPointerOverGameObject()) return;
+
+            if (placementSystem.selectedTower == -1)
+                TrySelectTower();
+            else
+                placementSystem.PlaceTower();
         }
 
         private void OnSelect1Performed(InputAction.CallbackContext context)
@@ -77,7 +96,49 @@ namespace ChaosTD
 
         private void OnTowerPlacePerformed(InputAction.CallbackContext context)
         {
-            placementSystem.PlaceTower(); 
+            _placeClicked = true;
+
+        }
+        private void TrySelectTower()
+        {
+            Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+
+            TowerScriptRobot tower = null;
+            if (Physics.Raycast(ray, out RaycastHit hit, 1000f, ~0, QueryTriggerInteraction.Ignore))
+            {
+                Debug.Log("Raycast osui: " + hit.collider.name);
+                tower = hit.collider.GetComponentInParent<TowerScriptRobot>();
+                tower.selectTower(true);
+            }
+            else
+            {
+                Debug.Log("Raycast ei osunut mihinkään");
+            }
+
+            if (tower != null) Debug.Log("Klikattu tornia: " + tower.name);
+            SelectTower(tower);
+        }
+
+        private void SelectTower(TowerScriptRobot tower)
+        {
+            SetOutline(_selectedRenderers, false);
+
+            _selectedRenderers = tower != null ? tower.GetComponentsInChildren<MeshRenderer>() : null;
+
+            SetOutline(_selectedRenderers, true);
+        }
+
+        private void SetOutline(MeshRenderer[] renderers, bool on)
+        {
+            if (renderers == null) return;
+            foreach (var r in renderers)
+            {
+                if (r == null) continue; // torni on voitu tuhota
+                var mats = new List<Material>(r.sharedMaterials);
+                mats.Remove(outlineMaterial);
+                if (on) mats.Add(outlineMaterial);
+                r.sharedMaterials = mats.ToArray();
+            }
         }
 
         private void OnPausePerformed(InputAction.CallbackContext context)

@@ -6,7 +6,6 @@ public class TowerScriptRobot : MonoBehaviour
 {
     public Tower data;
     private float cooldown = 0;
-
     public Transform target;
 
     private bool isActive_ = false;
@@ -21,6 +20,7 @@ public class TowerScriptRobot : MonoBehaviour
     public void activate()  // Activate only after tower is placed
     {
         isActive_ = true;
+
     }
 
     public void shoot(GameObject bulletPrefab, Vector3 position, Vector3 direction)
@@ -38,12 +38,12 @@ public class TowerScriptRobot : MonoBehaviour
     void Start()
     {
         spawner = FindFirstObjectByType<EnemyMovementManager>(FindObjectsInactive.Include);
+
     }
 
     public void selectTower(bool select)
     {
         if (gameObject.GetComponent<RangeSizeIndicatorManager>() == false)
-            rangeSizeInd = Instantiate(rangeSizeInd, gameObject.transform);
 
         rangeSizeInd.Toggle(select);
     }

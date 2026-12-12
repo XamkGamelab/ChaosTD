@@ -13,4 +13,5 @@ public class Enemy : ScriptableObject
     public int score;
     public TestEnemy prefab;
     public int cost;
+    public int minRound;
 }

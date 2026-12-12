@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 044f2972b9bb2d14f8b77fd6c6de11f4, type: 3}
+  m_Name: FastEnemy
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  HP: 2.5
+  damage: 75
+  enemyName: FastEnemy
+  size: 1
+  speed: 4
+  armor: 0
+  score: 75
+  prefab: {fileID: 8312347888803911703, guid: 163a2131be154d94d96ee703959c58a2, type: 3}
+  cost: 5
+  minRound: 3
