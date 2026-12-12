@@ -1,14 +1,12 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
-
-
-
-
 public class GameStateSystem : MonoBehaviour
 {
+
+    [SerializeField] private ScoreManager scoreManager;
     [SerializeField] private PauseMenu pauseMenu;
+    [SerializeField] private GameOverScreen gameoverScreen;
     public enum GameState
     {
         Playing, Paused, GameOver
@@ -43,7 +41,7 @@ public class GameStateSystem : MonoBehaviour
                 pauseMenu.TogglePauseMenu(true);
                 break;
             case GameState.GameOver:
-                SceneManager.LoadSceneAsync(0);
+                gameoverScreen.ToggleEndScreen(true);
                 break;
             default: 
                 break;

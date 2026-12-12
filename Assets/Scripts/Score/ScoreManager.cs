@@ -7,8 +7,9 @@ public class ScoreManager : MonoBehaviour
 {
     public TextMeshProUGUI scoreText;
 
-    public float startingScore = 200;
-    public float score;
+    public int startingScore = 200;
+    public int score;
+    public int peakScore;
 
     [SerializeField] private GameStateSystem gameStateSystem;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -16,6 +17,7 @@ public class ScoreManager : MonoBehaviour
     private void Start()
     {
         score = startingScore;
+        peakScore = startingScore;
         UpdateScore();
     }
     private void UpdateScore()
@@ -23,12 +25,14 @@ public class ScoreManager : MonoBehaviour
        scoreText.text = "Score: " + score;
     }
         
-    public void AddScore(float amount)
+    public void AddScore(int amount)
     {
         score += amount;
+        if (score > peakScore) peakScore = score;
+        HighScore.Submit(score); 
         UpdateScore();
     }
-    public void RemoveScore(float amount)
+    public void RemoveScore(int amount)
     {
         score -= amount;
         if (score < 0)

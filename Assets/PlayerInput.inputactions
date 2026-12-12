@@ -127,17 +127,6 @@
             "bindings": [
                 {
                     "name": "",
-                    "id": "8e632931-2502-4344-8e50-6973ea084ae7",
-                    "path": "<Keyboard>/m",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";KBM",
-                    "action": "Pause",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "8567d8e6-3e8c-48cb-88ec-8e0b1ad371ee",
                     "path": "<Keyboard>/escape",
                     "interactions": "",
