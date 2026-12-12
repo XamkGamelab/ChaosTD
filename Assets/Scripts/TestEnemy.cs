@@ -26,7 +26,7 @@ public class TestEnemy : MonoBehaviour
         currentSpeed = currentSpeed + (round * 0.5f * currentSpeed);
         
 
-        movementManager = mvmntMngr;  // For destruction
+        movementManager = mvmntMngr;        // For destruction
 
         transform.localScale *= data.size;  // Assuming size is uniform
 
@@ -50,7 +50,6 @@ public class TestEnemy : MonoBehaviour
         {
             movementManager.RemoveEnemy(this, true);
         }
-
     }
     private void OnDestroy()
     {

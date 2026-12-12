@@ -1,2 +1,15 @@
 fileFormatVersion: 2
 guid: f9d32664c5c49374d86609579a3030eb
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - data: {instanceID: 0}
+  - target: {instanceID: 0}
+  - spawner: {instanceID: 0}
+  - rangeSizeInd: {fileID: 5900064505890297375, guid: cc7ceb9570ea5034b94c80fe2da7db65, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

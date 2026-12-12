@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8710223129194631938}
   - component: {fileID: 5639101258555969452}
   m_Layer: 10
-  m_Name: Plane (2)
+  m_Name: SizeIndicator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -136,6 +136,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d968cad4c339c145ba0e799c6cb93b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangeSizeIndicatorManager
+  rangeInd: {fileID: 6331764025701558703}
+  sizeInd: {fileID: 1226712114291970605}
 --- !u!1 &6331764025701558703
 GameObject:
   m_ObjectHideFlags: 0
@@ -148,7 +150,7 @@ GameObject:
   - component: {fileID: 4108574523914110172}
   - component: {fileID: 3450456750296720034}
   m_Layer: 10
-  m_Name: Plane (1)
+  m_Name: RangeIndicator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
