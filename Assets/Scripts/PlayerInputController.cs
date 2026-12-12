@@ -108,6 +108,7 @@ namespace ChaosTD
             {
                 Debug.Log("Raycast osui: " + hit.collider.name);
                 tower = hit.collider.GetComponentInParent<TowerScriptRobot>();
+                tower.selectTower(true);
             }
             else
             {

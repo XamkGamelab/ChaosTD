@@ -44,7 +44,6 @@ public class TowerScriptRobot : MonoBehaviour
     public void selectTower(bool select)
     {
         if (gameObject.GetComponent<RangeSizeIndicatorManager>() == false)
-            rangeSizeInd = Instantiate(rangeSizeInd, gameObject.transform);
 
         rangeSizeInd.Toggle(select);
     }
