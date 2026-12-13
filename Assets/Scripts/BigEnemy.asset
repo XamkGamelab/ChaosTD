@@ -15,7 +15,7 @@ MonoBehaviour:
   HP: 10
   damage: 200
   enemyName: Big Enemy(2)
-  size: 2
+  size: 1
   speed: 1
   armor: 0
   score: 200

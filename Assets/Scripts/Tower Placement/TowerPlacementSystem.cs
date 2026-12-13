@@ -20,6 +20,8 @@ public class TowerPlacementSystem : MonoBehaviour
 
     public ScoreManager scoreManager;
     public GameStateSystem gameStateSystem;
+    private readonly Collider[] overlapBuffer = new Collider[32];
+
     private bool TryGetPlacementPosition(out Vector3 position)
     {
         position = default;
@@ -32,27 +34,41 @@ public class TowerPlacementSystem : MonoBehaviour
         if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, layerMask))
         {
             position = hit.point;
-            overlapTower = FindNearbyTower(hit.point);
-            canFuse = overlapTower != null;
 
-            if (hit.collider.CompareTag("Placeable") || !CheckObstacles(position))
+            // 1. Fusion first: a valid fusion skips the overlap check entirely
+            overlapTower = FindNearbyTower(hit.point);
+            canFuse = overlapTower != null && FindFusion() != null;
+            if (canFuse)
                 return true;
+
+            // 2. Otherwise normal placement: placeable ground and nothing in the footprint
+            return hit.collider.CompareTag("Placeable") && !CheckObstacles(position);
         }
 
         return false;
     }
-    
+
+    // True if anything solid is within the tower's footprint (data.size = diameter)
     bool CheckObstacles(Vector3 pos)
     {
-        if (previewObject == null)
+        if (selectedTower < 0 || selectedTower >= towers.Length)
             return false;
 
-        int layerMask = ~LayerMask.GetMask("Obstacle");
-        if (Physics.CheckSphere(pos, previewObject.data.size, layerMask))
+        float radius = towers[selectedTower].data.size * 0.5f;
+        int mask = ~LayerMask.GetMask("Ground");
+
+        int count = Physics.OverlapSphereNonAlloc(
+            pos, radius, overlapBuffer, mask, QueryTriggerInteraction.Ignore);
+
+        for (int i = 0; i < count; i++)
         {
-            Debug.Log("Would overlap obstacle");
+            // Ignore the preview tower itself
+            if (previewObject != null && overlapBuffer[i].transform.IsChildOf(previewObject.transform))
+                continue;
+
             return true;
         }
+
         return false;
     }
 
@@ -106,11 +122,11 @@ public class TowerPlacementSystem : MonoBehaviour
 
     private TowerScriptRobot FindFusion()
     {
-        if (overlapTower == null) 
+        if (overlapTower == null || selectedTower < 0 || selectedTower >= towers.Length)
             return null;
 
         string name1 = overlapTower.data.towerName;
-        string name2 = previewObject.data.towerName;
+        string name2 = towers[selectedTower].data.towerName;
 
         foreach (var f in fusions)
         {

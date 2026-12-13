@@ -319,7 +319,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 9d1160e434ce5de4493acb4ef178d56d, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 2100000, guid: 999f8662d90f40d44a810af748bde609, type: 2}
+      objectReference: {fileID: 2100000, guid: 05377e2e81a92f84eb0f9d2047542ad4, type: 2}
     - target: {fileID: 919132149155446097, guid: 9d1160e434ce5de4493acb4ef178d56d, type: 3}
       propertyPath: m_Name
       value: CubeEnemy

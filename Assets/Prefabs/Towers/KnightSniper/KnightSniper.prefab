@@ -264,6 +264,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f56b92b87b702344f86f63cde64967c5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a5f1d6da37abf1d4eb82e15a851b893c, type: 2}
+    - target: {fileID: -7511558181221131132, guid: f56b92b87b702344f86f63cde64967c5, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 999f8662d90f40d44a810af748bde609, type: 2}
     - target: {fileID: 919132149155446097, guid: f56b92b87b702344f86f63cde64967c5, type: 3}
       propertyPath: m_Name
       value: Sniper
