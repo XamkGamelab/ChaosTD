@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3762205214824667143}
   - component: {fileID: 4232039404932095287}
   - component: {fileID: 4088242539202854824}
+  - component: {fileID: 6380266163401677472}
   m_Layer: 9
   m_Name: KnightWizard
   m_TagString: Untagged
@@ -32,8 +33,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1489963953096729941}
   - {fileID: 8886733133037615441}
+  - {fileID: 1489963953096729941}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &3762205214824667143
@@ -119,6 +120,29 @@ MonoBehaviour:
   projectileSpawnOffset: {x: 0, y: 1, z: 0}
   spawner: {fileID: 0}
   rangeSizeInd: {fileID: 4914703819881112859}
+--- !u!136 &6380266163401677472
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2554441844223720375}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1001 &1573362094894461700
 PrefabInstance:
   m_ObjectHideFlags: 0
