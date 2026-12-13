@@ -132,6 +132,7 @@ MonoBehaviour:
   rb: {fileID: 0}
   hitParticleSystem: {fileID: 0}
   offset: 1
+  heightOffset: 1
 --- !u!54 &8679575884041136652
 Rigidbody:
   m_ObjectHideFlags: 0
