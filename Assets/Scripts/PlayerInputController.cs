@@ -17,6 +17,11 @@ namespace ChaosTD
         [SerializeField] private Material outlineMaterial;
         private MeshRenderer[] _selectedRenderers; //For outlines
 
+        [SerializeField] private ScoreManager scoreManager;
+        private InputAction _sellAction;
+        private TowerScriptRobot _selectedTower;
+        private bool _sellClicked; // For selling
+
         private InputAction _select1Action;
         private InputAction _select2Action;
         private InputAction _select3Action;
@@ -37,6 +42,7 @@ namespace ChaosTD
             _select3Action = actionMap.FindAction("SelectTower3");
             _select4Action = actionMap.FindAction("SelectTower4");
             _placeAction = actionMap.FindAction("PlaceTower");
+            _sellAction = actionMap.FindAction("SellTower");
 
             _select1Action.performed += OnSelect1Performed;
             _select2Action.performed += OnSelect2Performed;
@@ -49,10 +55,18 @@ namespace ChaosTD
             _pauseAction = menuMap.FindAction("Pause");
 
             _pauseAction.performed += OnPausePerformed;
-            
+
+            _sellAction.performed += OnSellPerformed;
+
         }
         private void Update()
         {
+            if (_sellClicked)
+            {
+                _sellClicked = false;
+                if (gameStateSystem.gameState() == GameStateSystem.GameState.Playing)
+                    SellSelectedTower();
+            }
             if (!_placeClicked) return;
             _placeClicked = false;
 
@@ -100,7 +114,7 @@ namespace ChaosTD
 
         }
         private void TrySelectTower()
-        {
+        { // AI bullshit
             Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
 
             TowerScriptRobot tower = null;
@@ -108,7 +122,6 @@ namespace ChaosTD
             {
                 Debug.Log("Raycast osui: " + hit.collider.name);
                 tower = hit.collider.GetComponentInParent<TowerScriptRobot>();
-                tower.selectTower(true);
             }
             else
             {
@@ -120,16 +133,16 @@ namespace ChaosTD
         }
 
         private void SelectTower(TowerScriptRobot tower)
-        {
+        { //AI bullshit
             SetOutline(_selectedRenderers, false);
-
+            _selectedTower = tower;
             _selectedRenderers = tower != null ? tower.GetComponentsInChildren<MeshRenderer>() : null;
 
             SetOutline(_selectedRenderers, true);
         }
 
         private void SetOutline(MeshRenderer[] renderers, bool on)
-        {
+        { // Ai Bullshit
             if (renderers == null) return;
             foreach (var r in renderers)
             {
@@ -140,6 +153,23 @@ namespace ChaosTD
                 r.sharedMaterials = mats.ToArray();
             }
         }
+
+        private void OnSellPerformed(InputAction.CallbackContext context)
+        {
+            _sellClicked = true;
+        }
+        private void SellSelectedTower()
+        {
+            if (_selectedTower == null) return;
+
+            int refund = _selectedTower.data.cost / 2; // vaihda oman tornisi hintakentän nimi
+            scoreManager.RefundScore(refund);
+
+            Destroy(_selectedTower.gameObject);
+            _selectedTower = null;
+            _selectedRenderers = null;
+        }
+
 
         private void OnPausePerformed(InputAction.CallbackContext context)
         {
