@@ -32,6 +32,11 @@ public class ScoreManager : MonoBehaviour
         HighScore.Submit(score); 
         UpdateScore();
     }
+    public void RefundScore(int amount)
+    {
+        score += amount;
+        UpdateScore();
+    }
     public void RemoveScore(int amount)
     {
         score -= amount;

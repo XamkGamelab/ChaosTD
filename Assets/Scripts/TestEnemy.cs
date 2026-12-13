@@ -17,7 +17,8 @@ public class TestEnemy : MonoBehaviour
     public void Initialize(Enemy data, EnemyMovementManager mvmntMngr)
     {
         cost = data.cost;
-        currentHP = data.HP;
+        int r = Mathf.Max(0, round - 2);
+        currentHP = data.HP * (1 + 0.3f * r) * Mathf.Pow(1.05f, r); // Linear+Exponential raise in hp
         currentSpeed = data.speed;
         armor = data.armor;
         gameObject.name = data.enemyName;

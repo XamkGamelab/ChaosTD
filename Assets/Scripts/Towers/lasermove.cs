@@ -16,7 +16,7 @@ public class lasermove : ProjectileClassScript
     }
     public override void Setup(Vector3 direction)
     {
-        damage = 1;
+        damage = 2f;
         lifetime = 5;
         force = 40f;
         dir = direction;

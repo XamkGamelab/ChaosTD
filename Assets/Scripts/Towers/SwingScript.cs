@@ -5,7 +5,7 @@ public class SwingScript : ProjectileClassScript
     public float offset = 0f; // SET IN INSPECTOR
     public override void Setup(Vector3 direction)
     {
-        damage = 3;
+        damage = 2.5f;
         lifetime = 0.5f;
         //First set the rotation, THEN the offset
         transform.rotation = Quaternion.FromToRotation(Vector3.forward ,direction);

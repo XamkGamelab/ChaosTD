@@ -14,11 +14,12 @@ public class TowerPlacementSystem : MonoBehaviour
     private int previewIndex = -1;
     private Vector3 worldPosition;
     private TowerScriptRobot previewObject = null;
+
     float towerYOffset;
     GameObject overlapObject;
 
     public ScoreManager scoreManager;
-
+    public GameStateSystem gameStateSystem;
     private bool TryGetPlacementPosition(out Vector3 position)
     {
         position = default;
@@ -181,6 +182,9 @@ public class TowerPlacementSystem : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (gameStateSystem.gameState() == GameStateSystem.GameState.GameOver)
+            return;
+
         if (selectedTower >= 0)
         {
             TryGetPlacementPosition(out Vector3 position);

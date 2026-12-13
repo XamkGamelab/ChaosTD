@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Robot
   m_EditorClassIdentifier: Assembly-CSharp::Tower
   range: 5
-  damage: 1
+  damage: 2
   fireRate: 2
   cost: 1000
   size: 2
