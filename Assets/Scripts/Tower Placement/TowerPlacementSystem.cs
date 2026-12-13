@@ -149,7 +149,12 @@ public class TowerPlacementSystem : MonoBehaviour
                     Debug.Log("No fusion found");
                     return; 
                 }
-
+                if (scoreManager.score < fusion.data.cost)
+                {
+                    Debug.Log("Not enough points to fuse");
+                    CancelPlacement();
+                    return; 
+                }
                 Vector3 spawnPos = overlapTower.transform.position;
                 activeTowers.Remove(overlapTower);
                 Destroy(overlapTower.gameObject);
@@ -158,6 +163,13 @@ public class TowerPlacementSystem : MonoBehaviour
             }
             else
             {
+                TowerScriptRobot prefab = towers[selectedTower];
+                if (scoreManager.score < prefab.data.cost)
+                {
+                    Debug.Log("Not enough points to fuse");
+                    CancelPlacement();
+                    return;
+                }
                 temp = Instantiate(towers[selectedTower], 
                     position + new Vector3(0, towerYOffset, 0),
                      towers[selectedTower].transform.rotation);
@@ -174,6 +186,15 @@ public class TowerPlacementSystem : MonoBehaviour
         else
         {
             Debug.Log("Can't place tower");
+        }
+    }
+    private void CancelPlacement()
+    {
+        selectedTower = -1;
+        if (previewObject != null)
+        {
+            Destroy(previewObject.gameObject);
+            previewObject = null;
         }
     }
 
