@@ -134,13 +134,15 @@ namespace ChaosTD
 
         private void SelectTower(TowerScriptRobot tower)
         { //AI bullshit
+            if (_selectedTower != null) _selectedTower.selectTower(false);
             SetOutline(_selectedRenderers, false);
-            tower.selectTower(false);
+
             _selectedTower = tower;
             _selectedRenderers = tower != null ? tower.GetComponentsInChildren<MeshRenderer>() : null;
 
             SetOutline(_selectedRenderers, true);
-            tower.selectTower(true);
+
+            if (_selectedTower != null) _selectedTower.selectTower(true);
         }
 
         private void SetOutline(MeshRenderer[] renderers, bool on)
@@ -162,9 +164,10 @@ namespace ChaosTD
         }
         private void SellSelectedTower()
         {
+            //AI bullshit
             if (_selectedTower == null) return;
 
-            int refund = _selectedTower.data.cost / 2; // vaihda oman tornisi hintakentän nimi
+            int refund = _selectedTower.data.cost / 2; 
             scoreManager.RefundScore(refund);
 
             Destroy(_selectedTower.gameObject);
