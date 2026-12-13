@@ -19,8 +19,6 @@ public class TowerPlacementSystem : MonoBehaviour
 
     public ScoreManager scoreManager;
 
-
-    // 67 67 67 67 67 
     private bool TryGetPlacementPosition(out Vector3 position)
     {
         position = default;
@@ -56,6 +54,7 @@ public class TowerPlacementSystem : MonoBehaviour
         }
         return false;
     }
+
     void DrawPreview(Vector3 position)
     {
         if (selectedTower >= 0 && previewObject != null && previewIndex != selectedTower)
@@ -65,14 +64,15 @@ public class TowerPlacementSystem : MonoBehaviour
         }
         if (previewObject == null)
         {
-            previewObject = Instantiate(towers[selectedTower], position + 
-                new Vector3(0,towerYOffset,0), towers[selectedTower].transform.rotation);
+            previewObject = Instantiate(towers[selectedTower], position /*+ 
+                new Vector3(0,towerYOffset,0)*/, towers[selectedTower].transform.rotation);
             previewIndex = selectedTower;
-            towerYOffset = GetOffset(); 
+            towerYOffset = GetOffset();
+            previewObject.selectTower(true);
             
         }
         else
-            previewObject.transform.position = position + new Vector3(0, towerYOffset, 0);
+            previewObject.transform.position = position /*+ new Vector3(0, towerYOffset, 0)*/;
     }
 
 
@@ -159,11 +159,12 @@ public class TowerPlacementSystem : MonoBehaviour
             else
             {
                 temp = Instantiate(towers[selectedTower], 
-                    position + new Vector3(0, towerYOffset, 0),
+                    position + new Vector3(0, /*towerYOffset,*/ 0),
                      towers[selectedTower].transform.rotation);
             }
 
             temp.activate();
+            temp.selectTower(false);
             activeTowers.Add(temp);
 
             selectedTower = -1;

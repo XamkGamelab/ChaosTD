@@ -16,7 +16,7 @@ MonoBehaviour:
   damage: 1
   fireRate: 2
   cost: 1000
-  size: 10
+  size: 2
   towerName: Robot
   description: A robot from the future. Shoots lasers.
   bullet: {fileID: 6338013175882319958, guid: 8d1a16bf62223c546bb05535ee4eb348, type: 3}

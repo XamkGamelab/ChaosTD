@@ -8,6 +8,7 @@ public class TowerScriptRobot : MonoBehaviour
     private float cooldown = 0;
     public Transform target;
 
+    [SerializeField] Vector3 projectileSpawnOffset = new Vector3(0,1,0);
     private bool isActive_ = false;
 
     private GameObject collidingObject;
@@ -43,12 +44,13 @@ public class TowerScriptRobot : MonoBehaviour
 
     public void selectTower(bool select)
     {
-        if (gameObject.GetComponent<RangeSizeIndicatorManager>() == false)
+        if (rangeSizeInd == null)
+            Debug.Log("WTF");
 
         rangeSizeInd.Toggle(select);
+        Debug.Log("Activated the range indicator");
     }
 
-    public GameObject GetCollidingObject()  { return collidingObject; } // For placement system
 
     // Update is called once per frame
     void Update()
@@ -77,7 +79,7 @@ public class TowerScriptRobot : MonoBehaviour
                 transform.eulerAngles = kulmat;
                 if (cooldown <= 0f)
                 {
-                    shoot(data.bullet, transform.position, transform.forward);
+                    shoot(data.bullet, transform.position + projectileSpawnOffset, transform.forward);
                     cooldown = 1f / data.fireRate;
                 }
             }

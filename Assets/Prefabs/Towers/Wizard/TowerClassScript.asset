@@ -16,7 +16,7 @@ MonoBehaviour:
   damage: 0
   fireRate: 0.5
   cost: 1000
-  size: 10
+  size: 1
   towerName: Wizard
   description: Shoots Fireballs
   bullet: {fileID: 3164790838362122078, guid: e7a671b158a6ed14a9cd959e4f85318e, type: 3}

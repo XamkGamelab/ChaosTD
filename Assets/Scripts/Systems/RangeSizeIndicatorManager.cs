@@ -18,16 +18,16 @@ public class RangeSizeIndicatorManager : MonoBehaviour
         if (towerScriptRobot_ == null)
             return;
 
-        rangeInd.transform.localScale = Vector3.one * towerScriptRobot_.data.size;
-        sizeInd.transform.localScale = Vector3.one * towerScriptRobot_.data.range;
+        sizeInd.transform.localScale = Vector3.one * towerScriptRobot_.data.size;
+        rangeInd.transform.localScale = Vector3.one * towerScriptRobot_.data.range;
     }
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         towerScriptRobot_ = GetComponentInParent<TowerScriptRobot>();
         UpdateValues();
-        Toggle(true);
+        Toggle(false);
     }
 
     // Update is called once per frame

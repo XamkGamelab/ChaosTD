@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a386ff2b1f0341a4eb81ef77487ab119, type: 3}
   m_Name: Knight
   m_EditorClassIdentifier: Assembly-CSharp::Tower
-  range: 1
+  range: 2
   damage: 3
   fireRate: 1
   cost: 1000
-  size: 10
+  size: 1
   towerName: Knight
   description: Uses his mighty sword to swing at foes!
   bullet: {fileID: 5504279308865293039, guid: 539cfff03f5114c4ea00295b99c1fe09, type: 3}
