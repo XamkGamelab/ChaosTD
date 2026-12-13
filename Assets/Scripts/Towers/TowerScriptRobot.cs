@@ -44,8 +44,10 @@ public class TowerScriptRobot : MonoBehaviour
 
     public void selectTower(bool select)
     {
-        if (rangeSizeInd == null)
+        if (rangeSizeInd == null) {  
             Debug.Log("WTF");
+            return;
+        }
 
         rangeSizeInd.Toggle(select);
         Debug.Log("Activated the range indicator");
