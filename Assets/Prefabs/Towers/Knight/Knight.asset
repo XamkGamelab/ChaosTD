@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Knight
   m_EditorClassIdentifier: Assembly-CSharp::Tower
   range: 2
-  damage: 2.5
+  damage: 3
   fireRate: 1
   cost: 1000
-  size: 10
+  size: 1
   towerName: Knight
   description: Uses his mighty sword to swing at foes!
   bullet: {fileID: 5504279308865293039, guid: 539cfff03f5114c4ea00295b99c1fe09, type: 3}
