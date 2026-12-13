@@ -144,7 +144,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 942bace67ce87dd4dbcec7b0def52652, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.512
+      value: 0.485
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 942bace67ce87dd4dbcec7b0def52652, type: 3}
       propertyPath: m_LocalPosition.y
@@ -267,6 +267,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 347967b3efdf83e4f8af70c620188289, type: 3}
       propertyPath: m_Name
       value: WizardHat
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 347967b3efdf83e4f8af70c620188289, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

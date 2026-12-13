@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5107376300693981673}
   - component: {fileID: 4767374137852684099}
   - component: {fileID: 7549101967385318534}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: RobotSniper
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -204,6 +204,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 3f8e29034634b664692a1d4f4bdc3ce3, type: 3}
       propertyPath: m_Name
       value: AlienHat
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 3f8e29034634b664692a1d4f4bdc3ce3, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

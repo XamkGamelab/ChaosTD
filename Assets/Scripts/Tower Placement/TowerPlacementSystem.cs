@@ -228,5 +228,11 @@ public class TowerPlacementSystem : MonoBehaviour
 
             DrawPreview(position);
         }
+        else if(previewObject != null)
+        {
+            Destroy(previewObject.gameObject);
+            previewObject = null;
+        }
+
     }
 }
