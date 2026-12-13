@@ -135,10 +135,12 @@ namespace ChaosTD
         private void SelectTower(TowerScriptRobot tower)
         { //AI bullshit
             SetOutline(_selectedRenderers, false);
+            tower.selectTower(false);
             _selectedTower = tower;
             _selectedRenderers = tower != null ? tower.GetComponentsInChildren<MeshRenderer>() : null;
 
             SetOutline(_selectedRenderers, true);
+            tower.selectTower(true);
         }
 
         private void SetOutline(MeshRenderer[] renderers, bool on)

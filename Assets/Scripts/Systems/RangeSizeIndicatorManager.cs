@@ -19,7 +19,7 @@ public class RangeSizeIndicatorManager : MonoBehaviour
             return;
 
         sizeInd.transform.localScale = Vector3.one * towerScriptRobot_.data.size;
-        rangeInd.transform.localScale = Vector3.one * towerScriptRobot_.data.range;
+        rangeInd.transform.localScale = Vector3.one * towerScriptRobot_.data.range*2;
     }
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
